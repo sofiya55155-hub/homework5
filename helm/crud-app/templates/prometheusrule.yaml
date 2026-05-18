@@ -1,0 +1,26 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: {{ .Release.Name }}-alerts
+  labels:
+    release: monitoring
+spec:
+  groups:
+    - name: crud-app.rules
+      rules:
+
+        - alert: CrudAppDown
+          expr: up{job="crud-app"} == 0
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "CRUD app is down"
+
+        - alert: HighRequestRate
+          expr: rate(crud_http_requests_total[1m]) > 5
+          for: 1m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Too many requests"

@@ -1,0 +1,36 @@
+grafana:
+  adminPassword: admin123
+
+  service:
+    type: NodePort
+    nodePort: 30000
+
+  defaultDashboardsEnabled: true
+
+  dashboards:
+    default:
+      crud-dashboard:
+        json: |
+          {
+            "title": "CRUD App",
+            "panels": [
+              {
+                "type": "graph",
+                "title": "HTTP Requests",
+                "targets": [
+                  {
+                    "expr": "crud_http_requests_total"
+                  }
+                ]
+              }
+            ],
+            "schemaVersion": 16,
+            "version": 1
+          }
+
+prometheus:
+  prometheusSpec:
+    serviceMonitorSelectorNilUsesHelmValues: false
+
+alertmanager:
+  enabled: true
